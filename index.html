@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8f7" />
+    <title>RS Timur Simulator — SATUSEHAT</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23078b76'/%3E%3Cpath d='M20 9h8v11h11v8H28v11h-8V28H9v-8h11z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="login-screen" class="login-screen">
+      <div class="login-visual">
+        <div class="login-brand"><span class="brand-mark">✚</span><span>RS Timur <b>Simulator</b></span></div>
+        <div class="login-message">
+          <span class="eyebrow light">SISTEM INFORMASI FASILITAS KESEHATAN</span>
+          <h1>Perawatan yang<br />terhubung, dimulai di sini.</h1>
+          <p>Kelola perjalanan pasien dalam satu ruang kerja yang aman dan terpadu.</p>
+        </div>
+        <div class="login-foot">Platform simulasi integrasi SATUSEHAT</div>
+        <div class="visual-orb orb-one"></div><div class="visual-orb orb-two"></div>
+      </div>
+      <div class="login-panel">
+        <form id="login-form" class="login-card">
+          <div class="mobile-brand"><span class="brand-mark">✚</span> RS Timur Simulator</div>
+          <span class="eyebrow">SELAMAT DATANG KEMBALI</span>
+          <h2>Masuk ke akun Anda</h2>
+          <p class="muted">Gunakan akun administrator untuk melanjutkan.</p>
+          <label for="username">Username</label>
+          <div class="input-icon"><span>♙</span><input id="username" name="username" autocomplete="username" placeholder="Masukkan username" required /></div>
+          <label for="password">Password</label>
+          <div class="input-icon"><span>⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required /></div>
+          <p id="login-error" class="form-error" aria-live="polite"></p>
+          <button class="button button-primary login-submit" type="submit">Masuk <span>→</span></button>
+          <div class="demo-hint"><span class="status-dot"></span> Demo: <b>admin</b> / <b>admin</b></div>
+        </form>
+        <div class="login-copyright">© 2025 RS Timur Simulator</div>
+      </div>
+    </div>
+
+    <div id="app" class="app-shell hidden">
+      <aside id="sidebar" class="sidebar">
+        <a class="brand" href="#" aria-label="RS Timur Simulator beranda">
+          <span class="brand-mark">✚</span><span class="brand-name">RS Timur <small>SIMULATOR</small></span>
+        </a>
+        <div class="facility-switch"><span class="facility-icon">⌂</span><span><b>RS Timur Simulator</b><small>Fasilitas kesehatan</small></span><span class="chevron">⌄</span></div>
+        <nav class="navigation" aria-label="Navigasi utama">
+          <span class="nav-label">MENU UTAMA</span>
+          <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+          <button class="nav-item" data-page="patients"><span class="nav-icon">♙</span> Master Pasien <span id="patient-nav-count" class="nav-count">0</span></button>
+          <span class="nav-label nav-label-spaced">MODUL PELAYANAN</span>
+          <button class="nav-item" data-page="outpatient"><span class="service-icon outpatient-icon">↗</span> Rawat Jalan</button>
+          <button class="nav-item" data-page="emergency"><span class="service-icon emergency-icon">✚</span> IGD</button>
+          <button class="nav-item" data-page="inpatient"><span class="service-icon inpatient-icon">▰</span> Rawat Inap</button>
+          <button class="nav-item" data-page="pharmacy"><span class="service-icon pharmacy-icon">⚕</span> Kefarmasian</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection-card"><span class="connection-icon">⌁</span><span><b>Mode simulasi</b><small>Data tersimpan di perangkat</small></span><i></i></div>
+          <button id="logout-button" class="logout-button"><span>⇥</span> Keluar akun</button>
+          <div class="sidebar-version">RS Timur Simulator <span>v1.0</span></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button id="menu-toggle" class="menu-toggle" aria-label="Buka navigasi">☰</button>
+          <div class="breadcrumb"><span>RS Timur Simulator</span><span class="breadcrumb-separator">/</span><b id="page-breadcrumb">Dashboard</b></div>
+          <div class="topbar-actions">
+            <button id="today-label" class="date-chip" aria-label="Tanggal hari ini"><span>▦</span></button>
+            <button class="notification-button" aria-label="Notifikasi">♧<i></i></button>
+            <div class="topbar-divider"></div>
+            <div class="user-summary"><span class="avatar avatar-small">AD</span><span><b>Administrator</b><small>Administrator</small></span><span class="chevron">⌄</span></div>
+          </div>
+        </header>
+
+        <div id="page-content" class="page-content"></div>
+      </main>
+      <div id="sidebar-scrim" class="sidebar-scrim"></div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
